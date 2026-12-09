@@ -5,5 +5,6 @@ export default defineConfig({
     environment: "node",
     globals: true,
     include: ["src/**/*.test.ts", "src/**/*.spec.ts"],
+    setupFiles: ["vitest.setup.ts"],
   },
 });

@@ -15,3 +15,6 @@ node_modules/
 .pnpm-store/
 coverage/
 dist/
+
+.stryker-tmp/
+reports/
