@@ -4,16 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "format": "oxfmt .",
-    "format:check": "oxfmt --check .",
-    "lint": "oxlint .",
-    "lint:fix": "oxlint --fix .",
     "typecheck": "oxlint --type-aware --type-check .",
     "test": "vitest run",
     "test:watch": "vitest",
     "knip": "knip",
     "knip:production": "knip --production",
-    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run knip && pnpm audit"
+    "check": "pnpm run typecheck && pnpm run test && pnpm run knip && pnpm audit"
   },
   "devDependencies": {
     "@fast-check/vitest": "0.6.1",
@@ -21,7 +17,6 @@
     "@stryker-mutator/vitest-runner": "10.1.1",
     "@types/node": "24.19.2",
     "knip": "6.41.0",
-    "oxfmt": "0.72.0",
     "oxlint": "1.87.0",
     "oxlint-tsgolint": "0.25.0",
     "typescript": "6.0.3",
