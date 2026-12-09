@@ -16,5 +16,6 @@ ignore:
 
   - "{.pnpm-store,.turbo,.vite}"
   - "**/{.pnpm-store,.turbo,.vite}"
+  - .stryker-tmp
   - "{dist,build,coverage,.next,out,.nuxt,.output,.svelte-kit}"
   - "**/{dist,build,coverage,.next,out,.nuxt,.output,.svelte-kit}"
