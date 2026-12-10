@@ -13,6 +13,13 @@
     "skipLibCheck": true,
     "types": ["node", "vitest/globals"]
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "vitest.config.ts", "vitest.setup.ts"],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "test-support/**/*.ts",
+    "vitest.config.ts",
+    "vitest.setup.ts",
+    "vitest.unit.setup.ts"
+  ],
   "exclude": ["coverage", "dist", "node_modules"]
 }
