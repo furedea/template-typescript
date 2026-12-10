@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "import", "promise", "node", "vitest"],
+  "plugins": ["typescript", "import", "oxc", "promise", "node", "vitest"],
   "ignorePatterns": ["coverage/**", "dist/**", "node_modules/**"],
   "settings": {
     "vitest": {
@@ -50,6 +50,7 @@
         ]
       }
     ],
+    "oxc/no-barrel-file": ["error", { "threshold": 0 }],
     "no-unused-vars": ["warn", { "ignoreRestSiblings": true }],
     "preserve-caught-error": "error",
     "typescript/await-thenable": "error",
