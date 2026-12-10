@@ -9,5 +9,7 @@ hooks = [
   # Type-aware lint and the type check need node_modules, so they run through pnpm, not treefmt.
   { id = "typecheck", name = "typecheck", entry = "pnpm run typecheck", language = "system", pass_filenames = false, always_run = true, stages = ["pre-commit"] },
   { id = "knip", name = "knip", entry = "pnpm run knip", language = "system", pass_filenames = false, always_run = true, stages = ["pre-commit"] },
+  # Only the pure tests run here; CI runs every test, and `pnpm run test:stateful` runs the rest.
+  { id = "test-pure", name = "test-pure", entry = "pnpm run test:pure", language = "system", pass_filenames = false, always_run = true, stages = ["pre-commit"] },
   { id = "commitlint", name = "commitlint", entry = "commitlint --edit", language = "system", stages = ["commit-msg"] },
 ]

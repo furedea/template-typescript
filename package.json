@@ -6,6 +6,8 @@
   "scripts": {
     "typecheck": "oxlint --type-aware --type-check .",
     "test": "vitest run",
+    "test:pure": "vitest run --project unit",
+    "test:stateful": "vitest run --project stateful",
     "test:watch": "vitest",
     "knip": "knip",
     "knip:production": "knip --production",
