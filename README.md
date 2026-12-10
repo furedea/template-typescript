@@ -21,3 +21,7 @@
 - `pnpm exec stryker run --dryRunOnly` runs only the initial test run, which checks the
     configuration without mutating.
 - Survivors appear in the clear-text output and in `reports/mutation/mutation.html`.
+- In CI, `mutation.yml` runs StrykerJS on all of `src/` every week and keeps the survivors in one
+    Issue (`Surviving mutants: typescript`); the `mutation-diff` job of `ci.yml` mutates the source
+    files that a pull request changes and comments the survivors. That job is advisory and not
+    part of `all-green`.
