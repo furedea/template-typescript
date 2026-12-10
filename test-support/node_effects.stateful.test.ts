@@ -8,10 +8,13 @@ import { STATEFUL_SUFFIX } from "./pure_contract.js";
 
 // Runs the unit project's setup against files that break the pure contract, in a child vitest: a
 // breach fails the test that causes it, so it cannot be observed from a pure test.
+type Placement = "test" | "beforeAll" | "top level";
+
 interface Violation {
   readonly title: string;
   readonly breach: string;
   readonly body: string;
+  readonly placement?: Placement;
 }
 
 interface Outcome {
@@ -36,6 +39,18 @@ const VIOLATIONS: readonly Violation[] = [
     body: `try { cp.spawnSync(process.execPath, ["--version"]); } catch { /* swallowed */ }`,
   },
   {
+    title: "starts a process in beforeAll and catches the violation",
+    breach: "started a process",
+    body: `try { cp.spawnSync(process.execPath, ["--version"]); } catch { /* swallowed */ }`,
+    placement: "beforeAll",
+  },
+  {
+    title: "starts a process at the top level of the file and catches the violation",
+    breach: "started a process",
+    body: `try { cp.spawnSync(process.execPath, ["--version"]); } catch { /* swallowed */ }`,
+    placement: "top level",
+  },
+  {
     title: "connects with net.connect",
     breach: "used the network",
     body: `net.connect(1, "127.0.0.1").on("error", () => {}).destroy();`,
@@ -49,6 +64,21 @@ const VIOLATIONS: readonly Violation[] = [
     title: "requests with fetch",
     breach: "used the network",
     body: `fetch("http://127.0.0.1:1/").catch(() => {});`,
+  },
+  {
+    title: "queries DNS with dns.resolve4",
+    breach: "used the network",
+    body: `dns.resolve4("invalid.invalid", () => {});`,
+  },
+  {
+    title: "queries DNS with dns.promises.resolve4",
+    breach: "used the network",
+    body: `dns.promises.resolve4("invalid.invalid").catch(() => {});`,
+  },
+  {
+    title: "queries DNS with a dns.Resolver",
+    breach: "used the network",
+    body: `new dns.Resolver().resolve4("invalid.invalid", () => {});`,
   },
   {
     title: "writes a file outside the temporary directory",
@@ -98,7 +128,9 @@ beforeAll(() => {
   directory = mkdtempSync(join(tmpdir(), "pure-guard-e2e-"));
   mkdirSync(join(directory, "tmp"));
   mkdirSync(join(directory, "outside"));
-  writeFileSync(join(directory, "violations.test.mjs"), fixtureSource());
+  VIOLATIONS.forEach((violation, index) => {
+    writeFileSync(join(directory, `violation_${index}.test.mjs`), fixtureSource(violation));
+  });
   writeFileSync(join(directory, GUARDED_CONFIG), configSource([SETUP_FILE]));
   writeFileSync(join(directory, UNGUARDED_CONFIG), configSource([]));
   guarded = runVitest(GUARDED_CONFIG);
@@ -121,17 +153,21 @@ it.each(VIOLATIONS)("a test that $title passes without the pure guard", (violati
   expect(unguarded.get(violation.title)?.status).toBe("passed");
 });
 
-function fixtureSource(): string {
-  const tests = VIOLATIONS.map(
-    ({ title, body }) => `test(${JSON.stringify(title)}, () => {\n${body}\n});`,
-  );
+function fixtureSource({ title, body, placement = "test" }: Violation): string {
+  const name = JSON.stringify(title);
+  const cases: Record<Placement, string> = {
+    test: `test(${name}, () => {\n${body}\n});`,
+    beforeAll: `beforeAll(() => {\n${body}\n});\ntest(${name}, () => {});`,
+    "top level": `${body}\ntest(${name}, () => {});`,
+  };
   return [
     `import cp from "node:child_process";`,
+    `import dns from "node:dns";`,
     `import fs from "node:fs";`,
     `import http from "node:http";`,
     `import net from "node:net";`,
     `const outside = process.env.PURE_GUARD_OUTSIDE;`,
-    ...tests,
+    cases[placement],
   ].join("\n");
 }
 

@@ -24,7 +24,7 @@ it("an enabled guard throws a violation for a breach and allows an effect withou
   }).toThrow(PureContractViolation);
 });
 
-it("disabling returns the breaches even when the code under test caught the throw", () => {
+it("taking the breaches returns them even when the code under test caught the throw", () => {
   const guard = new PureGuard();
   guard.enable();
   try {
@@ -33,6 +33,21 @@ it("disabling returns the breaches even when the code under test caught the thro
     // The code under test swallows the violation; the guard still reports it.
   }
 
-  expect(guard.disable()).toEqual([BREACH]);
-  expect(guard.disable()).toEqual([]);
+  expect(guard.takeBreaches()).toEqual([BREACH]);
+  expect(guard.takeBreaches()).toEqual([]);
+});
+
+it("a disabled guard allows an effect again but keeps the breaches already recorded", () => {
+  const guard = new PureGuard();
+  guard.enable();
+  try {
+    guard.forbid(() => BREACH);
+  } catch {
+    // Recorded before the throw.
+  }
+  guard.disable();
+
+  guard.forbid(() => BREACH);
+
+  expect(guard.takeBreaches()).toEqual([BREACH]);
 });

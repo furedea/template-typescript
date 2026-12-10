@@ -63,6 +63,9 @@ const WRITE_FLAGS =
   fs.constants.O_CREAT |
   fs.constants.O_TRUNC;
 
+// resolve4, resolveTxt, reverse and the like query the resolver without going through lookup.
+const DNS_QUERY = /^(lookup|resolve|reverse)/;
+
 const NETWORK_CALLS: readonly GuardedCalls[] = [
   { label: "net", owner: net, names: ["connect", "createConnection"] },
   { label: "net.Socket", owner: net.Socket.prototype, names: ["connect"] },
@@ -71,8 +74,18 @@ const NETWORK_CALLS: readonly GuardedCalls[] = [
   { label: "http", owner: http, names: ["request", "get"] },
   { label: "https", owner: https, names: ["request", "get"] },
   { label: "dgram.Socket", owner: dgram.Socket.prototype, names: ["send", "bind"] },
-  { label: "dns", owner: dns, names: ["lookup", "resolve"] },
-  { label: "dns.promises", owner: dns.promises, names: ["lookup", "resolve"] },
+  { label: "dns", owner: dns, names: dnsQueries(dns) },
+  { label: "dns.promises", owner: dns.promises, names: dnsQueries(dns.promises) },
+  {
+    label: "dns.Resolver",
+    owner: dns.Resolver.prototype,
+    names: dnsQueries(dns.Resolver.prototype),
+  },
+  {
+    label: "dns.promises.Resolver",
+    owner: dns.promises.Resolver.prototype,
+    names: dnsQueries(dns.promises.Resolver.prototype),
+  },
   { label: "globalThis", owner: globalThis, names: ["fetch"] },
 ];
 
@@ -198,4 +211,8 @@ function realLocation(path: string): string {
   }
   const parent = dirname(path);
   return parent === path ? path : join(realLocation(parent), basename(path));
+}
+
+function dnsQueries(owner: object): string[] {
+  return Object.getOwnPropertyNames(owner).filter((name) => DNS_QUERY.test(name));
 }

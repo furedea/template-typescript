@@ -8,8 +8,11 @@ export class PureGuard {
     this.#active = true;
   }
 
-  disable(): readonly Breach[] {
+  disable(): void {
     this.#active = false;
+  }
+
+  takeBreaches(): readonly Breach[] {
     return this.#breaches.splice(0);
   }
 

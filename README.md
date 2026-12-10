@@ -18,7 +18,8 @@
 - A test is pure unless its file is named `*.stateful.test.ts`. The `unit` project in
     `vitest.config.ts` runs the pure tests with `vitest.unit.setup.ts`, which fails a test that
     starts a process, uses the network, writes outside a temporary directory, or changes
-    `process.env`, even when the test catches the error. A test that needs one of those goes in a
+    `process.env`, even when the test catches the error. The check is on from the top-level code of
+    the file through its `beforeAll` and `afterAll` hooks. A test that needs one of those goes in a
     `*.stateful.test.ts` file, which runs in the `stateful` project without the check, or the logic
     it checks moves into a function a pure test can call. The check replaces the Node modules'
     functions, so it does not see effects of a native addon.
