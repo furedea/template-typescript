@@ -18,7 +18,7 @@
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/vitest-runner": "10.1.1",
     "@types/node": "24.19.2",
-    "knip": "6.41.0",
+    "knip": "6.51.1",
     "oxlint": "1.87.0",
     "oxlint-tsgolint": "0.25.0",
     "typescript": "6.0.3",
