@@ -16,5 +16,5 @@ minimumReleaseAgeExclude:
 # @stryker-mutator/core 10.1.1 pins minimatch ~10.2.4 and resolves qs through typed-rest-client;
 # both resolved releases carry moderate advisories that `pnpm audit` reports.
 overrides:
-  "@stryker-mutator/core>minimatch": ^11.0.8
-  typed-rest-client>qs: ^6.17.1
+  "@stryker-mutator/core>minimatch": 11.0.19
+  typed-rest-client>qs: 6.17.2
