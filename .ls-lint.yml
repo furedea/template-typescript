@@ -4,6 +4,10 @@ ls:
   .yaml: regex:[a-z0-9]*([._][a-z0-9]+)* | regex:pnpm-(lock|workspace)
   .*: regex:[a-z0-9]*([._][a-z0-9]+)*
 
+  .github:
+    workflows:
+      .yml: regex:[a-z0-9]+(-[a-z0-9]+)*
+
 ignore:
   - .git
   - .direnv
