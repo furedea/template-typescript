@@ -13,8 +13,8 @@ importers:
   .:
     devDependencies:
       '@fast-check/vitest':
-        specifier: 0.6.1
-        version: 0.6.1(vitest@4.1.12(@types/node@24.19.4)(vite@8.1.7(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1)))
+        specifier: 0.6.2
+        version: 0.6.2(vitest@4.1.12(@types/node@24.19.4)(vite@8.1.7(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1)))
       '@stryker-mutator/core':
         specifier: 10.1.1
         version: 10.1.1(@types/node@24.19.4)
@@ -258,8 +258,8 @@ packages:
   '@emnapi/wasi-threads@1.2.2':
     resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
 
-  '@fast-check/vitest@0.6.1':
-    resolution: {integrity: sha512-lwv+s3tsXbmttfGS3LSEDH4OI2dGugJReJY+8DZyP4sJP+ysZ0UZO3bhWFhEMANqaHB0H5n6hnQBfVf2OjAi7w==}
+  '@fast-check/vitest@0.6.2':
+    resolution: {integrity: sha512-lk0e3xjMAZOJsuh9wO+wpmdgGJD+pc/JOZEs+NAWmNFazWeMooz/Vruyhtucj0fYc+rI9mF7DDu0051Ba6dXpw==}
     peerDependencies:
       vitest: ^4.1.0 || ^5.0.0
 
@@ -1989,7 +1989,7 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  '@fast-check/vitest@0.6.1(vitest@4.1.12(@types/node@24.19.4)(vite@8.1.7(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@fast-check/vitest@0.6.2(vitest@4.1.12(@types/node@24.19.4)(vite@8.1.7(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
       fast-check: 4.11.0
       vitest: 4.1.12(@types/node@24.19.4)(vite@8.1.7(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1))
