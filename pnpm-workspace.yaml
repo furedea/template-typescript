@@ -12,9 +12,12 @@ minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   # Renovate security update: vitest@4.1.11
   - vitest@4.1.11
+  # Security fixes for GHSA-p9q2-3w37-w9wr and GHSA-69rp-mmxg-f33g.
+  - minimatch@11.0.25
+  - "@isaacs/nonrecursive-glob-match@1.1.13"
 
 # @stryker-mutator/core 10.1.1 pins minimatch ~10.2.4 and resolves qs through typed-rest-client;
 # both resolved releases carry moderate advisories that `pnpm audit` reports.
 overrides:
-  "@stryker-mutator/core>minimatch": 11.0.10
+  "@stryker-mutator/core>minimatch": 11.0.25
   typed-rest-client>qs: 6.17.1
